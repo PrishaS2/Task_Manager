@@ -1,0 +1,5 @@
+if(EXISTS "/home/csmajs/mormo001/cs-100-fall-2026-final-project-assignment-2-group-29/run_tests[1]_tests.cmake")
+  include("/home/csmajs/mormo001/cs-100-fall-2026-final-project-assignment-2-group-29/run_tests[1]_tests.cmake")
+else()
+  add_test(run_tests_NOT_BUILT run_tests_NOT_BUILT)
+endif()
