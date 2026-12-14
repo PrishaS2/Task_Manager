@@ -2,7 +2,7 @@
 
 ## Project Description
 
-- Task Manager is important to us because as students, we can easily get overwhelmed with the amount of work we need to do for all of our classes. As we progress in college, the classes also get more complex and detailed. So having the task manager be able to keep track of all of the things we need to do and also categorize them into all of our classes and clubs would be very helpful overall. This tool can also be used outside of school and won’t be limited to just educational purposes. It can also organize daily chores and activities, which is what makes this project so interesting. Additionally, it removes the stress and overwhelm of missing a deadline and helps organize life with effective time management, which boosts productivity.
+- Task Manager is built to help students stay on top of busy schedules without feeling overwhelmed. As coursework becomes more complex and detailed throughout higher education, keeping track of assignments across different classes and clubs quickly gets difficult. By organizing tasks into clear categories and folders, this tool makes it easier to manage deadlines, reduce stress, and build consistent habits. Beyond academics, it also supports everyday life — from daily chores to personal routines — making it a practical, all-in-one space for better time management and productivity.
 
 ## Release History
 
