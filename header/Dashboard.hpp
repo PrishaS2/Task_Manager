@@ -16,6 +16,7 @@ public:
     void add_p_text(string user_text);
 
     void add_task(string user_task, int rank);
+    void add_task(const Task& task);
     void remove_task(string user_task);
 
     void add_folder(const string& folder_name);
@@ -27,6 +28,7 @@ public:
     string get_subtitle() const;
     const vector<string>& get_p_texts() const;
     const vector<Task>& get_tasks() const;
+    vector<Task>& get_tasks();
     vector<Folder>& get_folders();
     const vector<Folder>& get_folders() const;
 

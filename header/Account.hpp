@@ -19,7 +19,7 @@ private:
     std::string storage_file = "accounts.dat";
 
     void load_from_file();
-    void save_to_file() const;
+    bool save_to_file(std::string* error = nullptr) const;
 
 public:
     Account();
@@ -28,8 +28,9 @@ public:
 
     static bool is_valid_email(const std::string& candidate_email);
 
-    bool add_account(const std::string& user_name, const std::string& user_email, const std::string& user_password);
-    bool delete_account(const std::string& target_email);
+    bool add_account(const std::string& user_name, const std::string& user_email,
+                     const std::string& user_password, std::string* error = nullptr);
+    bool delete_account(const std::string& target_email, std::string* error = nullptr);
     bool login(const std::string& target_email, const std::string& target_password);
     int main();
 

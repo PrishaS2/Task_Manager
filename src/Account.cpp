@@ -1,6 +1,7 @@
 #include "Account.hpp"
 #include <algorithm>
 #include <cctype>
+#include <filesystem>
 #include <fstream>
 #include <iomanip>
 #include <sstream>
@@ -131,10 +132,14 @@ void Account::load_from_file() {
     }
 }
 
-void Account::save_to_file() const {
-    ofstream out(storage_file, ios::trunc);
+bool Account::save_to_file(string* error) const {
+    const string temporary_file = storage_file + ".tmp";
+    ofstream out(temporary_file, ios::trunc);
     if (!out.is_open()) {
-        return;
+        if (error != nullptr) {
+            *error = "Could not open account storage file for writing.";
+        }
+        return false;
     }
 
     for (const AccountRecord& acc : accounts) {
@@ -142,15 +147,45 @@ void Account::save_to_file() const {
             << quoted(acc.email) << ' '
             << quoted(acc.password) << '\n';
     }
+    out.flush();
+    if (!out.good()) {
+        if (error != nullptr) {
+            *error = "Could not write account storage file.";
+        }
+        out.close();
+        std::error_code ignored;
+        filesystem::remove(temporary_file, ignored);
+        return false;
+    }
+    out.close();
+
+    std::error_code rename_error;
+    filesystem::rename(temporary_file, storage_file, rename_error);
+    if (rename_error) {
+        if (error != nullptr) {
+            *error = "Could not replace account storage file: " + rename_error.message();
+        }
+        std::error_code ignored;
+        filesystem::remove(temporary_file, ignored);
+        return false;
+    }
+    return true;
 }
 
-bool Account::add_account(const string& user_name, const string& user_email, const string& user_password) {
+bool Account::add_account(const string& user_name, const string& user_email,
+                          const string& user_password, string* error) {
     if (user_email.empty() || user_password.empty() || !is_valid_email(user_email)) {
+        if (error != nullptr) {
+            *error = "A valid email and non-empty password are required.";
+        }
         return false;
     }
 
     for (const AccountRecord& acc : accounts) {
         if (acc.email == user_email) {
+            if (error != nullptr) {
+                *error = "An account with that email already exists.";
+            }
             return false;
         }
     }
@@ -159,14 +194,27 @@ bool Account::add_account(const string& user_name, const string& user_email, con
     name = user_name;
     email = user_email;
     password = user_password;
-    save_to_file();
+    if (!save_to_file(error)) {
+        accounts.pop_back();
+        name.clear();
+        email.clear();
+        password.clear();
+        return false;
+    }
     return true;
 }
 
-bool Account::delete_account(const string& target_email) {
+bool Account::delete_account(const string& target_email, string* error) {
+    const vector<AccountRecord> original_accounts = accounts;
+    const string original_name = name;
+    const string original_email = email;
+    const string original_password = password;
     auto it = remove_if(accounts.begin(), accounts.end(),
                         [&](const AccountRecord& acc) { return acc.email == target_email; });
     if (it == accounts.end()) {
+        if (error != nullptr) {
+            *error = "The account does not exist.";
+        }
         return false;
     }
 
@@ -176,7 +224,13 @@ bool Account::delete_account(const string& target_email) {
         email.clear();
         password.clear();
     }
-    save_to_file();
+    if (!save_to_file(error)) {
+        accounts = original_accounts;
+        name = original_name;
+        email = original_email;
+        password = original_password;
+        return false;
+    }
     return true;
 }
 

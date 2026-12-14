@@ -12,15 +12,21 @@ class Task {
 private:
     string topic;
     string note;
+    string folder_name;
+    string category_name;
     vector<Task> sub_tasks;
     DueDate due_date;
     Time time_info;
 
 public:
-    Task(const string& topic, int rank = 0);
+    Task(const string& topic = string(), int rank = 0);
 
     string get_topic() const;
     void set_topic(const string& new_topic);
+    const string& get_folder_name() const;
+    void set_folder_name(const string& folder_name);
+    const string& get_category_name() const;
+    void set_category_name(const string& category_name);
 
     void add_note(const string& n);
     void drop_note();

@@ -1,4 +1,5 @@
 #include <gtest/gtest.h>
+#include "Dashboard.hpp"
 #include "Task.hpp"
 #include "DueDate.hpp"
 #include "Time.hpp"
@@ -158,4 +159,33 @@ TEST(TaskListTest, TasksDueSortedSkipsUndatedAndSorts) {
     ASSERT_EQ(sorted.size(), 2u);
     EXPECT_EQ(sorted.at(0).get_topic(), "Early");
     EXPECT_EQ(sorted.at(1).get_topic(), "Late");
+}
+
+TEST(DashboardTest, RemovingFolderDeletesOnlyItsTasksAndCategories) {
+    Dashboard dashboard;
+    dashboard.add_folder("Personal");
+    dashboard.add_folder("School");
+    dashboard.get_folders()[0].add_category("Errands", 0, "#ab1234");
+    dashboard.get_folders()[1].add_category("CS", 0, "#1234ab");
+
+    Task personal_task("Wash clothes");
+    personal_task.set_folder_name("Personal");
+    personal_task.set_category_name("Errands");
+    dashboard.add_task(personal_task);
+
+    Task school_task("Finish assignment");
+    school_task.set_folder_name("School");
+    school_task.set_category_name("CS");
+    dashboard.add_task(school_task);
+    dashboard.add_task(Task("Unassigned task"));
+
+    dashboard.remove_folder("Personal");
+
+    ASSERT_EQ(dashboard.get_folders().size(), 1u);
+    EXPECT_EQ(dashboard.get_folders()[0].get_name(), "School");
+    ASSERT_EQ(dashboard.get_folders()[0].get_category_names().size(), 1u);
+    EXPECT_EQ(dashboard.get_folders()[0].get_category_names()[0], "CS");
+    ASSERT_EQ(dashboard.get_tasks().size(), 2u);
+    EXPECT_EQ(dashboard.get_tasks()[0].get_topic(), "Finish assignment");
+    EXPECT_EQ(dashboard.get_tasks()[1].get_topic(), "Unassigned task");
 }
