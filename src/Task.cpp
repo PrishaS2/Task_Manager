@@ -12,6 +12,22 @@ void Task::set_topic(const string& new_topic) {
     topic = new_topic;
 }
 
+const string& Task::get_folder_name() const {
+    return folder_name;
+}
+
+void Task::set_folder_name(const string& new_folder_name) {
+    folder_name = new_folder_name;
+}
+
+const string& Task::get_category_name() const {
+    return category_name;
+}
+
+void Task::set_category_name(const string& new_category_name) {
+    category_name = new_category_name;
+}
+
 void Task::add_note(const string& n) {
     note = n;
 }

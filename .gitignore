@@ -3,15 +3,18 @@ CMakeCache.txt
 Makefile
 CMakeFiles/
 build/
-task_test
 external/googletest/
 lib/
 bin/
 
-task_manager
-task_test
 accounts.dat
+task_manager
 run_tests
+task_web
+run_web_tests
+task_test
+data_*.json
+data_*.json.tmp
 
 cmake_install.cmake
 run_tests[1]_include.cmake

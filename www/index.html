@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eee5">
+  <title>Planner | Task Manager</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <section id="auth-view" class="auth-view" aria-labelledby="auth-title">
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>Planner</span>
+      </div>
+      <div class="auth-card">
+        <p class="eyebrow">YOUR SPACE, IN ORDER</p>
+        <h1 id="auth-title">Welcome back</h1>
+        <p id="auth-description" class="muted">Log in to pick up where you left off.</p>
+        <form id="auth-form">
+          <label id="name-field" class="form-field" hidden>
+            <span>Name</span>
+            <input id="auth-name" name="name" autocomplete="name">
+          </label>
+          <label class="form-field">
+            <span>Email</span>
+            <input id="auth-email" name="email" type="email" autocomplete="email" required>
+          </label>
+          <label class="form-field">
+            <span>Password</span>
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <p id="auth-error" class="error-message" role="alert"></p>
+          <button id="auth-submit" class="button button-primary button-wide" type="submit">Log In</button>
+        </form>
+        <p class="auth-switch">
+          <span id="auth-switch-copy">New here?</span>
+          <button id="auth-toggle" class="text-button" type="button">Create Account</button>
+        </p>
+      </div>
+      <p class="auth-footnote">Small steps. Clear head.</p>
+    </section>
+
+    <section id="planner-view" class="planner-view" hidden>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Planner home">
+          <span class="brand-mark" aria-hidden="true">✓</span>
+          <span>Planner</span>
+        </a>
+        <div class="account-actions">
+          <span id="account-email" class="account-email"></span>
+          <button id="logout-button" class="button button-quiet" type="button">Log out</button>
+        </div>
+      </header>
+
+      <div class="page-heading">
+        <div>
+          <button id="back-button" class="back-button" type="button" hidden>← <span>Dashboard</span></button>
+          <p class="eyebrow">MAKE ROOM FOR WHAT MATTERS</p>
+          <h1 id="page-title">Your dashboard</h1>
+        </div>
+        <button id="add-task-button" class="button button-primary" type="button">
+          <span aria-hidden="true">＋</span> Add task
+        </button>
+      </div>
+
+      <div class="planner-grid">
+        <div class="main-column">
+          <section id="folder-section" class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">YOUR SPACES</p>
+                <h2 id="folder-section-title">Folders</h2>
+              </div>
+              <button id="add-folder-button" class="button button-quiet" type="button">＋ Folder</button>
+            </div>
+            <div id="folder-grid" class="folder-grid"></div>
+            <div id="category-section" class="category-section" hidden>
+              <div class="section-heading category-heading">
+                <div>
+                  <p class="eyebrow">SORT YOUR WORK</p>
+                  <h3>Categories</h3>
+                </div>
+                <button id="add-category-button" class="button button-quiet" type="button">＋ Category</button>
+              </div>
+              <div id="category-list" class="category-list"></div>
+            </div>
+          </section>
+
+          <section class="panel task-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">STAY ONE STEP AHEAD</p>
+                <h2 id="task-section-title">Task overview</h2>
+              </div>
+              <span id="task-count" class="count-pill">0 tasks</span>
+            </div>
+            <p id="task-filter-copy" class="muted filter-copy"></p>
+            <div id="task-list" class="task-list"></div>
+          </section>
+        </div>
+
+        <aside class="panel calendar-panel">
+          <div class="calendar-heading">
+            <div>
+              <p class="eyebrow">YOUR MONTH</p>
+              <h2 id="calendar-month">Month</h2>
+            </div>
+            <div class="calendar-controls">
+              <button id="calendar-prev" class="icon-button" type="button" aria-label="Previous month">‹</button>
+              <button id="calendar-next" class="icon-button" type="button" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+          </div>
+          <div id="calendar-days" class="calendar-days"></div>
+          <button id="clear-date-filter" class="text-button clear-filter" type="button" hidden>Show all dates</button>
+          <div class="calendar-legend"><span class="legend-dot"></span> Tasks due</div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="task-dialog" class="task-dialog">
+    <form id="task-form" method="dialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">MAKE A PLAN</p>
+          <h2>Add a task</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <label class="form-field">
+        <span>Task</span>
+        <input id="task-topic" name="topic" maxlength="160" placeholder="What needs doing?" required>
+      </label>
+      <div class="form-row">
+        <label class="form-field">
+          <span>Due date</span>
+          <input id="task-date" name="dueDate" type="date" required>
+        </label>
+        <label class="form-field">
+          <span>Time needed</span>
+          <select id="task-duration" name="durationChoice" required>
+            <option value="1">15 minutes</option>
+            <option value="2">30 minutes</option>
+            <option value="3">60 minutes</option>
+            <option value="4">120 minutes</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="form-field">
+          <span>Folder <small>(optional)</small></span>
+          <select id="task-folder" name="folderName"></select>
+        </label>
+        <label class="form-field">
+          <span>Category <small>(optional)</small></span>
+          <select id="task-category" name="categoryName"></select>
+        </label>
+      </div>
+      <label class="form-field">
+        <span>Note <small>(optional)</small></span>
+        <textarea id="task-note" name="note" rows="3" placeholder="A detail to remember"></textarea>
+      </label>
+      <p id="task-error" class="error-message" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="button button-quiet" type="button" data-close-dialog>Cancel</button>
+        <button class="button button-primary" type="submit">Save task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="category-dialog" class="task-dialog">
+    <form id="category-form" method="dialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">MAKE IT YOURS</p>
+          <h2>Add a category</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <label class="form-field">
+        <span>Category name</span>
+        <input id="category-name" name="categoryName" maxlength="80" required>
+      </label>
+      <label class="form-field color-field">
+        <span>Category color</span>
+        <input id="category-color" name="color" type="color" value="#809b83">
+      </label>
+      <p id="category-error" class="error-message" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="button button-quiet" type="button" data-close-dialog>Cancel</button>
+        <button class="button button-primary" type="submit">Save category</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

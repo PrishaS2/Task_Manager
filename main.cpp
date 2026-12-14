@@ -9,7 +9,7 @@
 
 using namespace std;
 
-int main() {
+int main() { // run the application
     TaskManager app;
     return app.run();
 }
